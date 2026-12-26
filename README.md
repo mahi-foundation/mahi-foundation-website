@@ -26,7 +26,9 @@ This is the prepared deployment copy of the Mahi Foundation website.
 The existing static site uses browser-side/local form behaviour. It does not provide a reliable shared inbox/database for visitor messages, volunteer signups or donation pledges. Do not rely on it for receiving or storing submissions until a separate secure form service/backend has been configured and tested. This package does not process donations or payments.
 
 ## CMS scope
-The Decap dashboard edits gallery stories, news, events, focus cards, search keywords and published testimonials. About, Aims, Our Work page copy and language translations remain in their existing HTML/JS files at this stage. A later content migration can make those editable too.
+The Decap dashboard edits gallery stories, news, events, focus cards, search keywords and published testimonials. About, Aims, Our Work 
+page copy and language translations remain in their existing HTML/JS files at this stage. A later content migration can make those editable too.
 
 ## Security
 This deployment copy excludes the legacy login/admin pages and scripts, PHP backend, SQL schema, office credentials and backup folder. Keep the original ZIP offline as a source backup. Never publish office credentials or upload the original ZIP to a public repository.
+Mahi Foundation website deployment test - December 2026
