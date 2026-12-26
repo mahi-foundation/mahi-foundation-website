@@ -1,7 +1,5 @@
 backend:
   name: turbo-github
-  turbo_site_id: backend:
-  name: turbo-github
   turbo_site_id: 378fc792-72f2-4e49-b258-2f24b046cb89
   branch: main
 
