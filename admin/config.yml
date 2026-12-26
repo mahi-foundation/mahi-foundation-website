@@ -1,0 +1,81 @@
+backend:
+  name: turbo-github
+  turbo_site_id: REPLACE_WITH_DECAP_TURBO_SITE_ID
+  branch: main
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "website_content"
+    label: "Website Content"
+    files:
+      - name: "gallery"
+        label: "Gallery stories"
+        file: "data/content.json"
+        format: "json"
+        fields:
+          - label: "Gallery items"
+            name: "gallery"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Image path", name: "img", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Short caption", name: "short", widget: "string" }
+              - { label: "Full story", name: "story", widget: "text" }
+          - label: "News articles"
+            name: "news"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Image path", name: "img", widget: "string" }
+              - { label: "Date", name: "date", widget: "string" }
+              - { label: "Category/tag", name: "tag", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Article text", name: "text", widget: "text" }
+              - { label: "Short excerpt", name: "excerpt", widget: "text" }
+          - label: "Events"
+            name: "events"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "When", name: "when", widget: "string" }
+              - { label: "Where", name: "where", widget: "string" }
+              - { label: "Description", name: "text", widget: "text" }
+          - label: "Focus cards"
+            name: "focus"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Icon", name: "icon", widget: "string" }
+              - { label: "Background class", name: "bg", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Text", name: "text", widget: "text" }
+          - label: "Search index"
+            name: "searchIndex"
+            widget: "list"
+            fields:
+              - { label: "Page title", name: "t", widget: "string" }
+              - { label: "Page URL", name: "p", widget: "string" }
+              - { label: "Keywords", name: "k", widget: "string" }
+      - name: "testimonials"
+        label: "Published testimonials"
+        file: "data/testimonials.json"
+        format: "json"
+        fields:
+          - label: "Testimonials"
+            name: "testimonials"
+            widget: "list"
+            summary: "{{fields.name}} — {{fields.title}}"
+            fields:
+              - { label: "ID", name: "id", widget: "string" }
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Role/relationship", name: "role", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Stars", name: "stars", widget: "number", value_type: "int", min: 1, max: 5 }
+              - label: "Paragraphs"
+                name: "paragraphs"
+                widget: "list"
+                field: { label: "Paragraph", name: "paragraph", widget: "text" }
