@@ -165,15 +165,35 @@
       function showOk(extra){
         if (ok){ ok.style.display = "block"; ok.innerHTML = extra; }
       }
-      if (CFG.FORM_ENDPOINT){
-        fetch(CFG.FORM_ENDPOINT, { method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"},
-          body: JSON.stringify(Object.assign({ _subject: subject, _template:"table" }, data)) })
-        .then(function(){ showOk("Thank you! Your message has been emailed to Mahi Foundation. We will reply soon."); form.reset(); })
-        .catch(function(){ showOk("Saved. Could not reach the mail service yet — please also tap “Send on WhatsApp” below."); });
+var endpoint = type === "contact"
+        ? CFG.CONTACT_FORM_ENDPOINT
+        : (type === "volunteers" || type === "pledges")
+          ? CFG.VOLUNTEER_FORM_ENDPOINT
+          : "";
+
+      if (endpoint){
+        fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(Object.assign({
+            _subject: subject,
+            _template: "table"
+          }, data))
+        })
+        .then(function(response){
+          if (!response.ok) throw new Error("Submission failed");
+          showOk("Thank you! Your submission has been sent to Mahi Foundation. We will contact you soon.");
+          form.reset();
+        })
+        .catch(function(){
+          showOk("Submission could not be sent. Please contact mahifoundation00@gmail.com or use WhatsApp.");
+        });
       } else {
-        /* No server inbox configured yet: open the visitor's own email app addressed to the Foundation. */
         window.location.href = "mailto:" + CFG.CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines);
-        showOk("Your email app opened with the message addressed to <b>"+CFG.CONTACT_EMAIL+"</b> — just press Send. You can also send the same details on WhatsApp (green button). Thank you!");
+        showOk("Your email app opened with the message addressed to <b>"+CFG.CONTACT_EMAIL+"</b> — just press Send. Thank you!");
         form.reset();
       }
     });
