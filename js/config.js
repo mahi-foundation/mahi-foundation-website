@@ -11,5 +11,7 @@ window.MAHI_CONFIG = {
   CONTACT_EMAIL: "mahifoundation00@gmail.com",
   WHATSAPP_NUMBER: "917769013283",
   PHONE_DISPLAY: "+91 77690 13283",
-  FORM_ENDPOINT: ""
+
+  CONTACT_FORM_ENDPOINT: "https://formspree.io/f/xwlbygng",
+  VOLUNTEER_FORM_ENDPOINT: "https://formspree.io/f/mjyrlnag"
 };
